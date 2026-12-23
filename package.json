@@ -16,6 +16,8 @@
   "type": "module",
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.95.0",
     "mssql": "^12.8.9",

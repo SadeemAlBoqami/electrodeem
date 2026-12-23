@@ -13,8 +13,12 @@ export async function POST(request: Request) {
     const reference = await saveInquiry(parsed.data);
     await notifyInquiry(reference).catch(() => console.error('Inquiry notification failed'));
     return NextResponse.json({reference}, {status:201});
-  } catch {
-    console.error('Inquiry persistence failed');
-    return NextResponse.json({error:'Unable to save inquiry'}, {status:503});
+  } catch (error) {
+    console.error('Inquiry persistence failed:', error);
+
+    return NextResponse.json(
+      {error:'Unable to save inquiry'},
+      {status:503}
+    );
   }
 }

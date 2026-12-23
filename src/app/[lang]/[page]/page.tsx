@@ -9,6 +9,7 @@ import { ProjectFilter } from '@/components/project-filter';
 import { InquiryForm } from '@/components/inquiry-form';
 import { ContactForm } from '@/components/contact-form';
 import { BrandMark } from '@/components/brand';
+import { companyLinkedInUrl } from '@/lib/brand-links';
 import { AdminPreview } from '@/components/admin-preview';
 
 export default async function ContentPage({params, searchParams}: {
@@ -52,7 +53,7 @@ export default async function ContentPage({params, searchParams}: {
     </div><InquiryBanner lang={lang}/></>;
   if (page === 'contact') {
     const email = process.env.CONTACT_EMAIL;
-    const linkedin = process.env.LINKEDIN_URL;
+    const linkedin = process.env.LINKEDIN_URL?.trim() || companyLinkedInUrl;
     const github = process.env.GITHUB_URL;
     return <div className="container page-content contact-page">{heading(t.contact, t.contactTitle, lang === 'ar' ? 'أرسل رسالتك وسنتمكن من متابعة طلبك.' : 'Send us a message about your request.')}
       <div className="contact-layout"><ContactForm lang={lang}/>

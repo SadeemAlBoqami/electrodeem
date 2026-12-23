@@ -1,4 +1,5 @@
 import type { Language } from '@/lib/content';
+import { companyLinkedInUrl } from '@/lib/brand-links';
 
 function LinkedInIcon() {
   return <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -6,7 +7,7 @@ function LinkedInIcon() {
   </svg>;
 }
 export function LinkedInLink({lang}: {lang: Language}) {
-  const url = process.env.LINKEDIN_URL?.trim();
+  const url = process.env.LINKEDIN_URL?.trim() || companyLinkedInUrl;
   const label = lang === 'ar' ? 'لينكدإن' : 'LinkedIn';
   const soon = lang === 'ar' ? 'لينكدإن، قريبًا' : 'LinkedIn, coming soon';
   if (!url) return <span className="linkedin-icon pending" role="img" aria-label={soon} title={soon}><LinkedInIcon/></span>;
