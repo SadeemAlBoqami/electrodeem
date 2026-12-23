@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { services } from './content';
 const requiredText = z.string().trim().min(1).max(5000);
 export const inquirySchema = z.object({
   fullName: z.string().trim().min(2).max(250),
@@ -7,7 +6,7 @@ export const inquirySchema = z.object({
   phone: z.string().trim().max(250).optional(),
   clientType: z.enum(['0','1','2','3','4']),
   projectTitle: z.string().trim().min(1).max(250),
-  service: z.string().refine(value => services.some(s => s.id === value)),
+  service: z.string().trim().min(1).max(40),
   description: requiredText,
   problem: requiredText,
   expected: requiredText,

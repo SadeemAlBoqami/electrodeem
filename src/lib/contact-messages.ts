@@ -2,6 +2,8 @@ import 'server-only';
 import sql from 'mssql';
 import { database } from './db';
 export async function saveContactMessage(input: {name:string, phone:string, type:string, message:string}) {
+  const { usesPostgres, savePgContact } = await import('./postgres');
+  if (usesPostgres()) return savePgContact(input);
   const pool = await database();
   await pool.request()
     .input('name', sql.NVarChar(250), input.name)

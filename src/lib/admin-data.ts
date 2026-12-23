@@ -1,0 +1,18 @@
+import 'server-only';
+import { usesPostgres } from './postgres';
+import * as legacy from './admin-data-sqlserver';
+import * as pg from './admin-data-postgres';
+export type { ProposalInput, ProjectInput, ContractInput } from './admin-data-sqlserver';
+const store = () => usesPostgres() ? pg : legacy;
+export const listRequests = (search = '', status = '') => store().listRequests(search,status);
+export const getRequest = (id:string) => store().getRequest(id);
+export const updateRequest = (id:string,status:string,followUp:string|null,note = '') => store().updateRequest(id,status,followUp,note);
+export const listClients = () => store().listClients();
+export const getClient = (id:string) => store().getClient(id);
+export const saveProposal = (input:import('./admin-data-sqlserver').ProposalInput,id?:string) => store().saveProposal(input,id);
+export const listProposals = () => store().listProposals();
+export const saveProject = (input:import('./admin-data-sqlserver').ProjectInput,id?:string) => store().saveProject(input,id);
+export const listProjects = () => store().listProjects();
+export const saveContract = (input:import('./admin-data-sqlserver').ContractInput,id?:string) => store().saveContract(input,id);
+export const listContracts = () => store().listContracts();
+export const listContactMessages = () => store().listContactMessages();

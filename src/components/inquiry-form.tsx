@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { getCopy, services, type Language } from '@/lib/content';
 
-export function InquiryForm({lang, initialService}: {lang: Language, initialService?: string}) {
+export function InquiryForm({lang, initialService, serviceItems = services}: {lang: Language, initialService?: string, serviceItems?:typeof services}) {
   const t = getCopy(lang);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -38,7 +38,7 @@ export function InquiryForm({lang, initialService}: {lang: Language, initialServ
       {select('clientType', t.clientType, t.clientTypes)}
     </div></fieldset>
     <fieldset><legend><span>02</span>{t.projectInfo}</legend><div className="form-grid">
-      {field('projectTitle', t.projectTitle)}{select('service', t.service, services.map(s => s[lang]), services.map(s => s.id), initialService)}
+      {field('projectTitle', t.projectTitle)}{select('service', t.service, serviceItems.map(s => s[lang]), serviceItems.map(s => s.id), initialService)}
       <div className="full-width">{field('description', t.description, {multiline:true})}</div>
       <div className="full-width">{field('problem', t.problem, {multiline:true})}</div>
       <div className="full-width">{field('expected', t.expected, {multiline:true})}</div>

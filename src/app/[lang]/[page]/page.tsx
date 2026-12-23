@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { getCopy, isLanguage, localized, services } from '@/lib/content';
 import { InquiryBanner } from '@/components/home';
-import { serviceIcons } from '@/components/cards';
+import { serviceIcon } from '@/components/cards';
+import { getPublicContent } from '@/lib/public-content';
 import { ProjectFilter } from '@/components/project-filter';
 import { InquiryForm } from '@/components/inquiry-form';
 import { ContactForm } from '@/components/contact-form';
@@ -21,10 +22,12 @@ export default async function ContentPage({params, searchParams}: {
   const heading = (label: string, title: string, description?: string) => <div className="page-heading">
     <div className="eyebrow"><span className="eyebrow-line"/>{label}</div><h1>{title}</h1>{description && <p>{description}</p>}
   </div>;
-  if (page === 'services') return <>
+  if (page === 'services') {
+    const {services:items} = await getPublicContent();
+    return <>
     <div className="container page-content">{heading(t.services, t.serviceTitle, t.serviceIntro)}
-      <div className="service-details">{services.map((s, i) => {
-        const Icon = serviceIcons[i];
+      <div className="service-details">{items.map((s, i) => {
+        const Icon = serviceIcon(s.id);
         return <section className="service-detail" id={s.id} key={s.id}>
           <div className="detail-intro"><span className="service-icon"><Icon size={26}/></span><div className="small-label">0{i+1}</div><h2>{s[lang]}</h2><p>{localized(s.description, lang)}</p></div>
           <div><h3>{t.problems}</h3><p>{localized(s.problem, lang)}</p><h3>{t.deliverables}</h3><ul>{s.outputs[lang === 'ar' ? 1 : 0].map(o => <li key={o}>{o}</li>)}</ul></div>
@@ -34,7 +37,11 @@ export default async function ContentPage({params, searchParams}: {
       })}</div>
     </div><InquiryBanner lang={lang}/>
   </>;
-  if (page === 'projects') return <><div className="container page-content">{heading(t.workLabel, t.workTitle)}<ProjectFilter lang={lang}/></div><InquiryBanner lang={lang}/></>;
+  }
+  if (page === 'projects') {
+    const {services:serviceItems, projects:items} = await getPublicContent();
+    return <><div className="container page-content">{heading(t.workLabel, t.workTitle)}<ProjectFilter lang={lang} items={items} serviceItems={serviceItems}/></div><InquiryBanner lang={lang}/></>;
+  }
   if (page === 'about') return <><div className="container page-content identity-page">{heading(t.brandLabel, t.aboutTitle, t.aboutText)}
     <div className="identity-intro"><div className="founder-mark"><BrandMark className="identity-mark"/></div><p>{t.brandText}</p></div>
     <div className="identity-grid">
@@ -57,7 +64,8 @@ export default async function ContentPage({params, searchParams}: {
   }
   if (page === 'inquiry') {
     const {service} = await searchParams;
-    return <div className="container page-content inquiry-page">{heading(t.start, t.inquiry)}<InquiryForm lang={lang} initialService={service}/></div>;
+    const {services:serviceItems} = await getPublicContent();
+    return <div className="container page-content inquiry-page">{heading(t.start, t.inquiry)}<InquiryForm lang={lang} initialService={service} serviceItems={serviceItems}/></div>;
   }
   notFound();
 }

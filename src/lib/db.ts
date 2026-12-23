@@ -17,6 +17,10 @@ export function database() {
   return poolPromise;
 }
 export async function saveInquiry(input: InquiryInput) {
+  const { usesPostgres, savePgInquiry } = await import('./postgres');
+  if (usesPostgres()) return savePgInquiry(input);
+  const { services } = await import('./content');
+  if (!services.some(service => service.id === input.service)) throw new Error('Unknown service');
   const pool = await database();
   const transaction = new sql.Transaction(pool);
   const reference = 'DT-' + randomUUID().toUpperCase();
